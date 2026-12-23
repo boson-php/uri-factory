@@ -6,16 +6,15 @@ namespace Boson\Component\Uri\Factory\Tests;
 
 use Boson\Component\Uri\Component\Scheme;
 use Boson\Component\Uri\Factory\Component\UriSchemeFactory;
-use Testo\Assert;
-use Testo\Lifecycle\BeforeTest;
-use Testo\Test;
+use PHPUnit\Framework\Attributes\Before;
+use PHPUnit\Framework\Attributes\Group;
 
-#[Test]
-final class SchemeFactoryTest
+#[Group('boson-php/uri-factory')]
+final class SchemeFactoryTest extends TestCase
 {
     private UriSchemeFactory $factory;
 
-    #[BeforeTest]
+    #[Before]
     protected function createPathFactory(): void
     {
         $this->factory = new UriSchemeFactory();
@@ -25,14 +24,14 @@ final class SchemeFactoryTest
     {
         $scheme = $this->factory->createSchemeFromString('HTTP');
 
-        Assert::same($scheme->toString(), 'http');
+        self::assertSame('http', $scheme->toString());
     }
 
     public function testCreateSchemeFromStringWithUserDefinedScheme(): void
     {
         $scheme = $this->factory->createSchemeFromString('custom-scheme');
 
-        Assert::instanceOf($scheme, Scheme::class);
-        Assert::same($scheme->toString(), 'custom-scheme');
+        self::assertInstanceOf(Scheme::class, $scheme);
+        self::assertSame('custom-scheme', $scheme->toString());
     }
 }

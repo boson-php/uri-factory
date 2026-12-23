@@ -5,16 +5,15 @@ declare(strict_types=1);
 namespace Boson\Component\Uri\Factory\Tests;
 
 use Boson\Component\Uri\Factory\Component\UriQueryFactory;
-use Testo\Assert;
-use Testo\Lifecycle\BeforeTest;
-use Testo\Test;
+use PHPUnit\Framework\Attributes\Before;
+use PHPUnit\Framework\Attributes\Group;
 
-#[Test]
-final class QueryFactoryTest
+#[Group('boson-php/uri-factory')]
+final class QueryFactoryTest extends TestCase
 {
     private UriQueryFactory $factory;
 
-    #[BeforeTest]
+    #[Before]
     protected function createPathFactory(): void
     {
         $this->factory = new UriQueryFactory();
@@ -24,20 +23,20 @@ final class QueryFactoryTest
     {
         $query = $this->factory->createQueryFromString('foo=bar&baz=qux');
 
-        Assert::same($query->toString(), 'foo=bar&baz=qux');
+        self::assertSame('foo=bar&baz=qux', $query->toString());
     }
 
     public function testCreateQueryFromStringWithEmptyQuery(): void
     {
         $query = $this->factory->createQueryFromString('');
 
-        Assert::same($query->toString(), '');
+        self::assertSame('', $query->toString());
     }
 
     public function testCreateQueryFromStringWithArrayParameter(): void
     {
         $query = $this->factory->createQueryFromString('tags[]=php&tags[]=test');
 
-        Assert::same($query->toString(), 'tags%5B0%5D=php&tags%5B1%5D=test');
+        self::assertSame('tags%5B0%5D=php&tags%5B1%5D=test', $query->toString());
     }
 }
